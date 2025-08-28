@@ -1,0 +1,47 @@
+<style>
+.table,tr,th,td{
+	table, th, td {
+  border: 1px solid black;
+  border-radius: 10px;
+	background-color: aqua;
+	padding: 20px;
+}
+.table,th{
+	background-color: rgb(187, 238, 187);
+}
+.table,td{
+	background-color: rgb(187, 238, 238);
+}
+</style>
+<?php
+$con=mysqli_connect('localhost','root','','login');
+if(!$con)
+{
+    die("connection error".mysqli_connect_error());
+}
+$result="SELECT * FROM loginpage";
+$result1=mysqli_query($con,$result);
+#print_r($result1);
+$row=mysqli_num_rows($result1); #displays number of rows
+if($row>0){
+	echo '<center>';
+	echo '<table class="table">';
+	echo '<tr>';
+	echo '<th>Email</th>';
+	echo '<th>Password</th>';
+	echo '</tr>';
+	#echo $row.'   '."Record found";
+	#$rows=mysqli_fetch_assoc($result1); prints only one row
+	while($rows=mysqli_fetch_assoc($result1)){
+		echo '<tr>'; #prints data one by one
+	echo '<td>'.$rows['email'].'</td>';
+	echo '<td>'.$rows['password'].'</td>';
+		echo '</tr>';
+	}
+	echo '</table>';
+	echo '</center>';
+}
+else{
+	echo "Record not found";
+}
+?>
